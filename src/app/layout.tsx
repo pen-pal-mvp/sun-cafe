@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
@@ -9,6 +9,12 @@ export const metadata: Metadata = {
   description: "日韓Web文通プラットフォーム",
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#f4efe8",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -16,11 +22,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
-      {/* 
-        ここで body タグに余計な flex や items-center が
-        付いていたのが原因だと考えられるため、シンプルな構造に修正 
-      */}
-      <body className={inter.className}>
+      <body className={`${inter.className} bg-[#fdfbf7] text-[#4a3b32] antialiased overflow-x-hidden`}>
         {children}
       </body>
     </html>

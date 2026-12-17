@@ -113,14 +113,14 @@ export default function ReplyLetterPage() {
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // 💡 1. 前後の空白を消去し、空入력을ブロック
+    // 💡 1. 前後の空白を消去し、空入力をブロック
     const trimmedContent = content.trim();
     if (!trimmedContent) {
       alert('답장 내용을 입력해주세요. / 返事の内容を入力してください。');
       return;
     }
 
-    // 💡 2. アスキーアート・縦読み荒らし対策: 3回以上連続하는 改行を2回に制限
+    // 💡 2. アスキーアート・縦読み荒らし対策: 3回以上連続する改行を2回に制限
     const sanitizedContent = trimmedContent.replace(/\n{3,}/g, '\n\n');
 
     // 💡 外部連絡先・リンクのブロック処理（正規表現）
@@ -171,8 +171,10 @@ export default function ReplyLetterPage() {
 
   if (loading) {
     return (
-      <main style={{ minHeight: '100vh', backgroundColor: '#fdfbf7', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-        <p className="text-xl text-[#4a3b32] font-bold">수신자 정보 불러오는 중... / 宛先情報を読み込み中...</p>
+      <main className="min-h-screen w-full bg-[#fdfbf7] flex justify-center items-center px-4">
+        <p className="text-lg sm:text-xl text-[#4a3b32] font-bold text-center">
+          수신자 정보 불러오는 중... / 宛先情報を読み込み中...
+        </p>
       </main>
     );
   }
@@ -185,26 +187,19 @@ export default function ReplyLetterPage() {
   const flagEmoji = isKo ? '🇰🇷' : isJa ? '🇯🇵' : '☕';
 
   return (
-    <main style={{ minHeight: '100vh', backgroundColor: '#fdfbf7' }}>
-      <header style={{ 
-        display: 'flex', 
-        justifyContent: 'space-between', 
-        alignItems: 'center', 
-        padding: '24px 32px', 
-        backgroundColor: '#f4efe8', 
-        borderBottom: '1px solid #e6dfd5',
-      }}>
+    <main className="min-h-screen w-full overflow-x-hidden bg-[#fdfbf7]">
+      <header className="flex flex-wrap justify-between items-center gap-3 px-4 py-4 sm:px-8 sm:py-6 bg-[#f4efe8] border-b border-[#e6dfd5]">
         <h1 
-          className="text-3xl font-bold text-[#4a3b32] cursor-pointer"
+          className="text-xl sm:text-3xl font-bold text-[#4a3b32] cursor-pointer whitespace-nowrap"
           onClick={() => router.push('/users')}
         >
           순카페 (純喫茶)
         </h1>
         
-        <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
+        <div className="flex gap-3 sm:gap-4 items-center">
           <Button 
             variant="outline" 
-            className="border-[#4a3b32] text-[#4a3b32] font-bold hover:bg-[#efebe3] text-lg px-6 py-3 h-auto"
+            className="border-[#4a3b32] text-[#4a3b32] font-bold hover:bg-[#efebe3] text-sm sm:text-lg px-4 py-2 sm:px-6 sm:py-3 h-auto whitespace-nowrap"
             onClick={() => router.back()}
           >
             취소 / キャンセル
@@ -212,63 +207,62 @@ export default function ReplyLetterPage() {
         </div>
       </header>
 
-      <div style={{ maxWidth: '800px', margin: '0 auto', padding: '48px 24px' }}>
+      <div className="max-w-[800px] mx-auto px-4 py-6 sm:px-6 sm:py-12">
         
-        <div className="flex justify-between items-center mb-10 pb-6 border-b border-[#e6dfd5]">
-          <h2 className="text-3xl font-bold text-[#4a3b32]">
+        <div className="flex flex-wrap justify-between items-baseline gap-2 mb-6 sm:mb-10 pb-4 sm:pb-6 border-b border-[#e6dfd5]">
+          <h2 className="text-xl sm:text-3xl font-bold text-[#4a3b32]">
             답장 쓰기 / 返事を書く
           </h2>
           {remainingCount !== null && (
-            <div className={`text-4xl font-bold ${isOverLimit ? 'text-red-600' : 'text-[#c97a7e]'}`}>
-              {remainingCount} <span className="text-2xl text-[#a39891]">/ {MAX_LETTERS_PER_MONTH}</span>
+            <div className={`text-2xl sm:text-4xl font-bold whitespace-nowrap ${isOverLimit ? 'text-red-600' : 'text-[#c97a7e]'}`}>
+              {remainingCount} <span className="text-lg sm:text-2xl text-[#a39891]">/ {MAX_LETTERS_PER_MONTH}</span>
             </div>
           )}
         </div>
 
         {isOverLimit && (
-          <div className="mb-8 p-4 bg-red-50 border border-red-200 text-red-700 rounded-md font-bold text-center">
+          <div className="mb-6 sm:mb-8 p-4 bg-red-50 border border-red-200 text-red-700 rounded-md font-bold text-sm sm:text-base text-center">
             이번 달 보낼 수 있는 편지를 모두 소진했습니다. 다음 달에 다시 이용해주세요. <br />
             今月送信できる手紙の上限に達しました。来月またご利用ください。
           </div>
         )}
         
-        <form onSubmit={handleSend} className="bg-white p-8 rounded-2xl shadow-sm border border-[#e6dfd5] space-y-8">
+        <form onSubmit={handleSend} className="bg-white p-5 sm:p-8 rounded-2xl shadow-sm border border-[#e6dfd5] space-y-6 sm:space-y-8">
           
-          <div className="bg-[#f4efe8] p-4 rounded-lg border border-[#e6dfd5] flex items-center gap-4">
+          <div className="bg-[#f4efe8] p-3.5 sm:p-4 rounded-lg border border-[#e6dfd5] flex items-center gap-3 sm:gap-4">
             {/* 💡 国旗を表示 */}
-            <span className="text-4xl drop-shadow-sm">{flagEmoji}</span>
-            <div>
-              <p className="text-sm font-bold text-[#a39891] mb-1">To.</p>
-              <p className="text-2xl font-bold text-[#4a3b32]">{receiverName}</p>
+            <span className="text-3xl sm:text-4xl drop-shadow-sm flex-shrink-0">{flagEmoji}</span>
+            <div className="min-w-0">
+              <p className="text-xs sm:text-sm font-bold text-[#a39891] mb-0.5 sm:mb-1">To.</p>
+              <p className="text-lg sm:text-2xl font-bold text-[#4a3b32] truncate">{receiverName}</p>
             </div>
           </div>
 
           <div>
-            <div className="flex justify-between items-baseline mb-3">
-              <label className="block text-xl font-bold text-[#4a3b32]">
+            <div className="flex justify-between items-baseline mb-2 sm:mb-3">
+              <label className="block text-base sm:text-xl font-bold text-[#4a3b32]">
                 내용 / 本文
               </label>
-              <span className={`text-sm font-medium ${content.length >= CONTENT_MAX_CHARS ? 'text-red-600 font-bold' : 'text-[#a39891]'}`}>
+              <span className={`text-xs sm:text-sm font-mono font-medium ${content.length >= CONTENT_MAX_CHARS ? 'text-red-600 font-bold' : 'text-[#a39891]'}`}>
                 {content.length} / {CONTENT_MAX_CHARS}
               </span>
             </div>
             <textarea 
-              rows={12}
               value={content}
               onChange={(e) => setContent(e.target.value)}
               maxLength={CONTENT_MAX_CHARS}
               required
               disabled={isOverLimit}
-              className="w-full px-6 py-5 border border-[#d3c9c1] rounded-lg text-xl text-[#5c4d44] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#879977] resize-none bg-[#fdfbf7] disabled:bg-[#f0e6dd] disabled:cursor-not-allowed"
+              className="w-full h-[240px] sm:h-[300px] p-4 sm:px-6 sm:py-5 border border-[#d3c9c1] rounded-lg text-base sm:text-xl text-[#5c4d44] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#879977] resize-none bg-[#fdfbf7] disabled:bg-[#f0e6dd] disabled:cursor-not-allowed"
               placeholder="답장을 작성해보세요. / 返事を書いてみましょう。"
             />
           </div>
 
-          <div className="pt-4">
+          <div className="pt-2 sm:pt-4">
             <Button 
               type="submit" 
               disabled={sending || content.length === 0 || content.length > CONTENT_MAX_CHARS || isOverLimit} 
-              className="w-full bg-[#879977] hover:bg-[#738563] disabled:bg-[#d3c9c1] disabled:text-[#f4efe8] text-white font-bold text-2xl px-6 py-6 h-auto shadow-sm rounded-lg transition-colors"
+              className="w-full bg-[#879977] hover:bg-[#738563] disabled:bg-[#d3c9c1] disabled:text-[#f4efe8] text-white font-bold text-lg sm:text-2xl px-4 py-4 sm:px-6 sm:py-6 h-auto shadow-sm rounded-lg transition-colors"
             >
               {sending ? '전송 중... / 送信中...' : '답장 보내기 / 返事を送信する'}
             </Button>

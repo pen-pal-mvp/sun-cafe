@@ -181,7 +181,7 @@ export default function LetterDetail() {
       return;
     }
 
-    const confirmBlock = window.confirm(`정말로 ${letter.sender_name}님을 차단하시겠습니까? / 本当に ${letter.sender_name} さん을 ブロックしますか？`);
+    const confirmBlock = window.confirm(`정말로 ${letter.sender_name}님을 차단하시겠습니까? / 本当に ${letter.sender_name} さんをブロックしますか？`);
     if (!confirmBlock) return;
 
     try {
@@ -254,17 +254,21 @@ export default function LetterDetail() {
 
   if (loading) {
     return (
-      <main style={{ minHeight: '100vh', backgroundColor: '#fdfbf7', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-        <p className="text-xl text-[#4a3b32] font-bold">편지 읽어오는 중... / 手紙を読み込み中...</p>
+      <main className="min-h-screen w-full bg-[#fdfbf7] flex justify-center items-center px-4">
+        <p className="text-lg sm:text-xl text-[#4a3b32] font-bold text-center">
+          편지 읽어오는 중... / 手紙を読み込み中...
+        </p>
       </main>
     );
   }
 
   if (!letter) {
     return (
-      <main style={{ minHeight: '100vh', backgroundColor: '#fdfbf7', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: '20px' }}>
-        <p className="text-2xl text-[#4a3b32] font-bold">편지를 찾을 수 없습니다. / 手紙が見つかりません。</p>
-        <Button onClick={() => router.push('/letters')} className="bg-[#879977] text-white font-bold text-xl px-6 py-3 h-auto">
+      <main className="min-h-screen w-full bg-[#fdfbf7] flex flex-col justify-center items-center gap-5 px-4 text-center">
+        <p className="text-xl sm:text-2xl text-[#4a3b32] font-bold">
+          편지를 찾을 수 없습니다. / 手紙が見つかりません。
+        </p>
+        <Button onClick={() => router.push('/letters')} className="bg-[#879977] text-white font-bold text-base sm:text-xl px-6 py-3 h-auto">
           수신함으로 돌아가기 / 受信箱へ戻る
         </Button>
       </main>
@@ -274,21 +278,23 @@ export default function LetterDetail() {
   // 💡 URL直接入力で不正アクセス（まだロック中）してきた場合の表示画面
   if (isLocked) {
     return (
-      <main style={{ minHeight: '100vh', backgroundColor: '#fdfbf7', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', padding: '24px' }}>
-        <div className="bg-white p-10 rounded-2xl shadow-sm border border-[#e6dfd5] text-center max-w-lg w-full">
-          <div className="text-6xl mb-6 drop-shadow-sm">⏳</div>
-          <h2 className="text-2xl font-bold text-[#4a3b32] mb-4">아직 개봉할 수 없습니다.<br/>まだ開封できません。</h2>
-          <p className="text-[#a39891] text-lg mb-8 leading-relaxed">
+      <main className="min-h-screen w-full bg-[#fdfbf7] flex flex-col justify-center items-center px-4 py-8">
+        <div className="bg-white p-6 sm:p-10 rounded-2xl shadow-sm border border-[#e6dfd5] text-center max-w-lg w-full">
+          <div className="text-5xl sm:text-6xl mb-4 sm:mb-6 drop-shadow-sm">⏳</div>
+          <h2 className="text-xl sm:text-2xl font-bold text-[#4a3b32] mb-4">
+            아직 개봉할 수 없습니다.<br/>まだ開封できません。
+          </h2>
+          <p className="text-[#a39891] text-sm sm:text-lg mb-6 sm:mb-8 leading-relaxed">
             순카페의 편지는 발송 후 36시간이 지나야 개봉할 수 있습니다. 따뜻한 마음으로 조금만 더 기다려주세요.<br/><br/>
             純喫茶の手紙は送信から36時間後に開封可能になります。温かい気持ちでもう少しだけお待ちください。
           </p>
-          <div className="bg-[#fdf8f5] py-4 px-6 rounded-xl border border-[#f4dfd0] inline-block mb-8">
-            <p className="text-[#c97a7e] font-bold text-xl">
+          <div className="bg-[#fdf8f5] py-3 px-4 sm:py-4 sm:px-6 rounded-xl border border-[#f4dfd0] w-full sm:w-auto inline-block mb-6 sm:mb-8">
+            <p className="text-[#c97a7e] font-bold text-base sm:text-xl leading-relaxed">
               개봉까지 {remainingTimeInfo.hours}시간 {remainingTimeInfo.minutes}분 남음<br/>
               開封まで {remainingTimeInfo.hours}時間 {remainingTimeInfo.minutes}分
             </p>
           </div>
-          <Button onClick={() => router.push('/letters')} className="w-full bg-[#879977] hover:bg-[#738563] text-white font-bold text-xl px-6 py-4 h-auto">
+          <Button onClick={() => router.push('/letters')} className="w-full bg-[#879977] hover:bg-[#738563] text-white font-bold text-base sm:text-xl px-4 py-3.5 sm:px-6 sm:py-4 h-auto">
             수신함으로 돌아가기 / 受信箱へ戻る
           </Button>
         </div>
@@ -301,57 +307,57 @@ export default function LetterDetail() {
   const flagEmoji = isKo ? '🇰🇷' : isJa ? '🇯🇵' : '☕';
 
   return (
-    <main style={{ minHeight: '100vh', backgroundColor: '#fdfbf7' }}>
-      <header className="flex flex-col sm:flex-row justify-between items-center gap-6 p-6 sm:px-8 bg-[#f4efe8] border-b border-[#e6dfd5]">
+    <main className="min-h-screen w-full overflow-x-hidden bg-[#fdfbf7]">
+      <header className="flex flex-wrap justify-between items-center gap-3 px-4 py-4 sm:px-8 sm:py-6 bg-[#f4efe8] border-b border-[#e6dfd5]">
         <h1 
-          className="text-3xl font-bold text-[#4a3b32] cursor-pointer whitespace-nowrap"
+          className="text-xl sm:text-3xl font-bold text-[#4a3b32] cursor-pointer whitespace-nowrap"
           onClick={() => router.push('/users')}
         >
           순카페 (純喫茶)
         </h1>
         
-        <div className="flex gap-4 items-center w-full sm:w-auto">
+        <div className="flex gap-3 sm:gap-4 items-center">
           <Button 
             onClick={() => router.push('/letters')}
-            className="w-full sm:w-auto bg-[#879977] hover:bg-[#738563] text-white font-bold text-lg px-6 py-3 h-auto"
+            className="bg-[#879977] hover:bg-[#738563] text-white font-bold text-sm sm:text-lg px-4 py-2 sm:px-6 sm:py-3 h-auto whitespace-nowrap"
           >
             수신함 / 受信箱
           </Button>
         </div>
       </header>
 
-      <div style={{ maxWidth: '800px', margin: '0 auto', padding: '48px 24px' }}>
-        <h2 className="text-3xl font-bold text-[#4a3b32] mb-10 pb-6 border-b border-[#e6dfd5]">
+      <div className="max-w-[800px] mx-auto px-4 py-6 sm:px-6 sm:py-12">
+        <h2 className="text-2xl sm:text-3xl font-bold text-[#4a3b32] mb-6 sm:mb-10 pb-4 sm:pb-6 border-b border-[#e6dfd5]">
           편지 읽기 / 手紙を読む
         </h2>
 
-        <div className="bg-white p-10 rounded-2xl shadow-sm border border-[#e6dfd5] relative overflow-hidden flex flex-col min-h-[500px]">
+        <div className="bg-white p-5 sm:p-10 rounded-2xl shadow-sm border border-[#e6dfd5] relative overflow-hidden flex flex-col min-h-[360px] sm:min-h-[500px]">
           
-          <div className="border-b-2 border-dashed border-[#e6dfd5] pb-6 mb-8 flex justify-between items-end flex-wrap gap-4">
-            <div>
-              <p className="text-sm font-bold text-[#a39891] mb-2">From.</p>
-              <div className="flex items-center gap-3">
-                <span className="text-4xl drop-shadow-sm">{flagEmoji}</span>
-                <p className={`text-2xl sm:text-3xl font-bold ${letter.is_deleted ? 'text-[#a39891]' : 'text-[#4a3b32]'}`}>
+          <div className="border-b-2 border-dashed border-[#e6dfd5] pb-4 sm:pb-6 mb-6 sm:mb-8 flex justify-between items-end flex-wrap gap-3 sm:gap-4">
+            <div className="min-w-0">
+              <p className="text-xs sm:text-sm font-bold text-[#a39891] mb-1.5 sm:mb-2">From.</p>
+              <div className="flex items-center gap-2.5 sm:gap-3">
+                <span className="text-3xl sm:text-4xl drop-shadow-sm flex-shrink-0">{flagEmoji}</span>
+                <p className={`text-xl sm:text-3xl font-bold break-words ${letter.is_deleted ? 'text-[#a39891]' : 'text-[#4a3b32]'}`}>
                   {letter.sender_name}
                 </p>
               </div>
             </div>
-            <p className="text-[#879977] text-base sm:text-lg font-mono font-semibold tracking-wide">
+            <p className="text-[#879977] text-xs sm:text-lg font-mono font-semibold tracking-wide whitespace-nowrap">
               {formatDate(letter.created_at)}
             </p>
           </div>
 
           <div className="flex-1">
-            <p className="text-[#5c4d44] text-xl sm:text-2xl leading-[2.2] whitespace-pre-wrap font-medium">
+            <p className="text-[#5c4d44] text-base sm:text-2xl leading-[1.9] sm:leading-[2.2] whitespace-pre-wrap break-words font-medium">
               {letter.content}
             </p>
           </div>
 
-          <div className="mt-12 pt-8 border-t-2 border-dashed border-[#e6dfd5]">
-            <div className="flex items-center justify-between mb-4 flex-wrap gap-4">
+          <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t-2 border-dashed border-[#e6dfd5]">
+            <div className="flex items-center justify-between mb-4 flex-wrap gap-3 sm:gap-4">
               <div className="flex items-center gap-2">
-                <span className="text-xl">🌐</span>
+                <span className="text-lg sm:text-xl">🌐</span>
                 <p className="text-sm font-bold text-[#a39891]">번역 / 翻訳</p>
               </div>
               
@@ -360,7 +366,7 @@ export default function LetterDetail() {
                   onClick={handleTranslate} 
                   disabled={isTranslating || letter.is_deleted}
                   variant="outline"
-                  className={`font-bold w-full sm:w-auto ${
+                  className={`font-bold text-sm sm:text-base px-4 py-2 h-auto w-full sm:w-auto ${
                     letter.is_deleted 
                       ? 'border-[#e6dfd5] text-[#d3c9c1] cursor-not-allowed' 
                       : 'border-[#d3c9c1] text-[#7a5c4d] hover:bg-[#f4efe8]'
@@ -372,8 +378,8 @@ export default function LetterDetail() {
             </div>
 
             {translatedText && (
-              <div className="bg-[#fcf9f2] p-6 rounded-xl border border-[#efebe3]">
-                <p className="text-[#7a5c4d] text-xl leading-[2.2] whitespace-pre-wrap font-medium">
+              <div className="bg-[#fcf9f2] p-4 sm:p-6 rounded-xl border border-[#efebe3]">
+                <p className="text-[#7a5c4d] text-base sm:text-xl leading-[1.9] sm:leading-[2.2] whitespace-pre-wrap break-words font-medium">
                   {translatedText}
                 </p>
               </div>
@@ -381,21 +387,21 @@ export default function LetterDetail() {
           </div>
         </div>
 
-        <div className="mt-10 bg-red-50 border border-red-200 rounded-xl p-6">
-          <p className="text-red-700 font-medium mb-4 leading-relaxed text-sm sm:text-base">
+        <div className="mt-6 sm:mt-10 bg-red-50 border border-red-200 rounded-xl p-4 sm:p-6">
+          <p className="text-red-700 font-medium mb-3 sm:mb-4 leading-relaxed text-xs sm:text-base">
             ⚠️ <strong>"아직 직접 만나서 신뢰 관계가 형성되지 않은 상대"</strong>로부터 투자, 암호화폐(가상화폐), 부업, 공동 지갑, 금전적인 어려움 등 단 1원이라도 돈과 관련된 이야기가 나오면, 그 즉시 100% 사기라고 판단하고 차단하세요.
           </p>
-          <p className="text-red-700 font-medium leading-relaxed text-sm sm:text-base">
+          <p className="text-red-700 font-medium leading-relaxed text-xs sm:text-base">
             ⚠️ <strong>「まだ直接会って、信頼関係ができていない相手」</strong>から、投資、暗号資産（仮想通貨）、副業、共同財布、お金の困りごとなど、1円でも金銭が絡む話が出たら、その瞬間に100%詐欺だと判断してブロックする。
           </p>
         </div>
 
-        <div className="mt-8 flex flex-col sm:flex-row gap-4">
+        <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
           <Button 
             variant="outline"
             onClick={handleBlock}
             disabled={letter.is_deleted}
-            className={`w-full sm:w-1/3 border-[#d3c9c1] font-bold text-xl sm:text-2xl px-6 py-6 h-auto rounded-lg flex items-center justify-center gap-2 ${
+            className={`w-full sm:w-1/3 border-[#d3c9c1] font-bold text-base sm:text-2xl px-4 py-4 sm:px-6 sm:py-6 h-auto rounded-lg flex items-center justify-center gap-2 ${
               letter.is_deleted ? 'text-[#d3c9c1] cursor-not-allowed' : 'text-[#a39891] hover:bg-[#f4efe8] hover:text-[#4a3b32]'
             }`}
           >
@@ -405,7 +411,7 @@ export default function LetterDetail() {
           <Button 
             onClick={() => router.push(`/letters/${letterId}/reply`)}
             disabled={letter.is_deleted}
-            className={`w-full sm:w-2/3 font-bold text-xl sm:text-2xl px-6 py-6 h-auto shadow-sm rounded-lg flex items-center justify-center gap-2 transition-colors ${
+            className={`w-full sm:w-2/3 font-bold text-base sm:text-2xl px-4 py-4 sm:px-6 sm:py-6 h-auto shadow-sm rounded-lg flex items-center justify-center gap-2 transition-colors ${
               letter.is_deleted ? 'bg-[#d3c9c1] text-[#f4efe8] cursor-not-allowed' : 'bg-[#879977] hover:bg-[#738563] text-white'
             }`}
           >

@@ -175,48 +175,50 @@ export default function Letters() {
 
   if (isDeleting) {
     return (
-      <main style={{ minHeight: '100vh', backgroundColor: '#fdfbf7', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-        <p className="text-xl text-red-600 font-bold animate-pulse">회원 탈퇴 처리 중입니다... / 退会処理を実行中です...</p>
+      <main className="min-h-screen w-full bg-[#fdfbf7] flex justify-center items-center px-4">
+        <p className="text-lg sm:text-xl text-red-600 font-bold animate-pulse text-center">
+          회원 탈퇴 처리 중입니다... / 退会処理を実行中です...
+        </p>
       </main>
     );
   }
 
   return (
-    <main style={{ minHeight: '100vh', backgroundColor: '#fdfbf7' }}>
-      <header className="flex flex-col lg:flex-row justify-between items-center gap-6 p-6 lg:px-8 bg-[#f4efe8] border-b border-[#e6dfd5]">
-        <div className="flex flex-col sm:flex-row gap-4 items-center w-full lg:w-auto">
+    <main className="min-h-screen w-full overflow-x-hidden bg-[#fdfbf7]">
+      <header className="flex flex-col lg:flex-row justify-between items-center gap-4 lg:gap-6 px-4 py-4 sm:px-6 lg:px-8 lg:py-6 bg-[#f4efe8] border-b border-[#e6dfd5]">
+        <div className="flex justify-between sm:justify-center lg:justify-start items-center gap-3 sm:gap-4 w-full lg:w-auto">
           <h1 
-            className="text-3xl font-bold text-[#4a3b32] cursor-pointer whitespace-nowrap" 
+            className="text-xl sm:text-3xl font-bold text-[#4a3b32] cursor-pointer whitespace-nowrap" 
             onClick={() => router.push('/users')}
           >
             순카페 (純喫茶)
           </h1>
           <Button 
             variant="outline" 
-            className="border-red-300 text-red-500 font-bold hover:bg-red-50 text-lg px-6 py-3 h-auto w-full sm:w-auto" 
+            className="border-red-300 text-red-500 font-bold hover:bg-red-50 text-xs sm:text-base lg:text-lg px-3 py-1.5 sm:px-5 sm:py-2.5 lg:px-6 lg:py-3 h-auto whitespace-nowrap" 
             onClick={handleDeleteAccount}
           >
             회원 탈퇴 / 退会
           </Button>
         </div>
         
-        <div className="flex flex-col sm:flex-row gap-4 items-center w-full lg:w-auto flex-wrap justify-center">
+        <div className="grid grid-cols-2 sm:flex gap-2 sm:gap-3 lg:gap-4 items-center w-full lg:w-auto sm:flex-wrap sm:justify-center">
           <Button 
             variant="outline" 
-            className="border-[#4a3b32] text-[#4a3b32] font-bold hover:bg-[#efebe3] text-lg px-6 py-3 h-auto w-full sm:w-auto" 
+            className="col-span-2 sm:col-span-1 border-[#4a3b32] text-[#4a3b32] font-bold hover:bg-[#efebe3] text-sm sm:text-base lg:text-lg px-3 py-2.5 sm:px-5 sm:py-2.5 lg:px-6 lg:py-3 h-auto whitespace-normal text-center leading-tight" 
             onClick={() => router.push('/users')}
           >
             펜팔 찾기 / 文通相手を探す
           </Button>
           <Button 
             variant="outline" 
-            className="border-[#4a3b32] text-[#4a3b32] font-bold hover:bg-[#efebe3] text-lg px-6 py-3 h-auto w-full sm:w-auto" 
+            className="border-[#4a3b32] text-[#4a3b32] font-bold hover:bg-[#efebe3] text-xs sm:text-base lg:text-lg px-2 py-2.5 sm:px-5 sm:py-2.5 lg:px-6 lg:py-3 h-auto whitespace-normal text-center leading-tight" 
             onClick={() => router.push('/profile')}
           >
             프로필 설정 / プロフィール設定
           </Button>
           <Button 
-            className="bg-[#4a3b32] hover:bg-[#362b24] text-white font-bold text-lg px-6 py-3 h-auto w-full sm:w-auto" 
+            className="bg-[#4a3b32] hover:bg-[#362b24] text-white font-bold text-xs sm:text-base lg:text-lg px-2 py-2.5 sm:px-5 sm:py-2.5 lg:px-6 lg:py-3 h-auto whitespace-normal text-center leading-tight" 
             onClick={handleLogout}
           >
             로그아웃 / ログアウト
@@ -224,31 +226,31 @@ export default function Letters() {
         </div>
       </header>
 
-      <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '48px 24px' }}>
-        <h2 className="text-3xl font-bold text-[#4a3b32] mb-10 pb-6 border-b border-[#e6dfd5]">
+      <div className="max-w-[1000px] mx-auto px-4 py-8 sm:px-6 sm:py-12">
+        <h2 className="text-2xl sm:text-3xl font-bold text-[#4a3b32] mb-6 sm:mb-10 pb-4 sm:pb-6 border-b border-[#e6dfd5]">
           수신함 / 受信箱
         </h2>
 
         {loading ? (
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="animate-pulse flex items-center gap-6 bg-white p-8 rounded-2xl border border-[#e6dfd5]">
-                <div className="w-14 h-14 bg-[#f0e6dd] rounded-full flex-shrink-0"></div>
-                <div className="flex-1 space-y-4 py-2">
-                  <div className="h-5 bg-[#f0e6dd] rounded w-1/4 mb-2"></div>
-                  <div className="h-4 bg-[#f0e6dd] rounded w-1/2"></div>
+              <div key={i} className="animate-pulse flex items-center gap-4 sm:gap-6 bg-white p-5 sm:p-8 rounded-2xl border border-[#e6dfd5]">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 bg-[#f0e6dd] rounded-full flex-shrink-0"></div>
+                <div className="flex-1 space-y-3 sm:space-y-4 py-1 sm:py-2">
+                  <div className="h-4 sm:h-5 bg-[#f0e6dd] rounded w-1/3 mb-2"></div>
+                  <div className="h-3.5 sm:h-4 bg-[#f0e6dd] rounded w-2/3"></div>
                 </div>
               </div>
             ))}
           </div>
         ) : letters.length === 0 ? (
-          <div className="text-center py-20 bg-white rounded-2xl border border-[#e6dfd5] shadow-sm">
-            <div className="text-7xl mb-6 drop-shadow-sm">📭</div>
-            <h3 className="text-2xl font-bold text-[#4a3b32] mb-3">아직 도착한 편지가 없습니다.</h3>
-            <p className="text-[#a39891] text-lg">まだ手紙は届いていません。</p>
+          <div className="text-center py-14 sm:py-20 px-4 bg-white rounded-2xl border border-[#e6dfd5] shadow-sm">
+            <div className="text-5xl sm:text-7xl mb-4 sm:mb-6 drop-shadow-sm">📭</div>
+            <h3 className="text-lg sm:text-2xl font-bold text-[#4a3b32] mb-2 sm:mb-3">아직 도착한 편지가 없습니다.</h3>
+            <p className="text-[#a39891] text-sm sm:text-lg">まだ手紙は届いていません。</p>
           </div>
         ) : (
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             {letters.map((letter) => {
               const isKo = letter.sender_native === 'ko' || letter.sender_native === 'Korean';
               const isJa = letter.sender_native === 'ja' || letter.sender_native === 'Japanese';
@@ -265,7 +267,7 @@ export default function Letters() {
               return (
                 <div 
                   key={letter.id} 
-                  className={`group bg-white p-8 rounded-2xl shadow-sm border border-[#e6dfd5] transition-all duration-300 flex gap-6 items-center 
+                  className={`group bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-[#e6dfd5] transition-all duration-300 flex gap-3.5 sm:gap-6 items-center 
                     ${isLocked ? 'opacity-80 cursor-not-allowed bg-[#faf8f5]' : 'hover:shadow-md hover:border-[#879977] hover:-translate-y-1 cursor-pointer'}`}
                   onClick={() => {
                     if (isLocked) {
@@ -275,24 +277,26 @@ export default function Letters() {
                     router.push(`/letters/${letter.id}`);
                   }}
                 >
-                  <div className={`w-14 h-14 ${isLocked ? 'bg-[#e6dfd5]' : 'bg-[#f4efe8] group-hover:bg-[#eaf0e6]'} transition-colors rounded-full flex items-center justify-center text-4xl flex-shrink-0 drop-shadow-sm`}>
+                  <div className={`w-12 h-12 sm:w-14 sm:h-14 ${isLocked ? 'bg-[#e6dfd5]' : 'bg-[#f4efe8] group-hover:bg-[#eaf0e6]'} transition-colors rounded-full flex items-center justify-center text-2xl sm:text-4xl flex-shrink-0 drop-shadow-sm`}>
                     {isLocked ? '⏳' : flagEmoji}
                   </div>
-                  <div className="flex-1 overflow-hidden">
-                    <div className="flex justify-between items-center">
-                      <p className={`font-bold text-2xl truncate pr-4 ${isLocked ? 'text-[#a39891]' : 'text-[#4a3b32]'}`}>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex justify-between items-baseline gap-2">
+                      <p className={`font-bold text-lg sm:text-2xl truncate ${isLocked ? 'text-[#a39891]' : 'text-[#4a3b32]'}`}>
                         {letter.sender_name}
                       </p>
-                      <span className={`text-sm font-semibold tracking-widest font-mono flex-shrink-0 ${isLocked ? 'text-[#a39891]' : 'text-[#879977]'}`}>
+                      <span className={`text-xs sm:text-sm font-semibold tracking-wider sm:tracking-widest font-mono flex-shrink-0 whitespace-nowrap ${isLocked ? 'text-[#a39891]' : 'text-[#879977]'}`}>
                         {formatDate(letter.created_at)}
                       </span>
                     </div>
                     {isLocked ? (
-                      <p className="text-[#c97a7e] font-bold text-lg mt-2">
+                      <p className="text-[#c97a7e] font-bold text-sm sm:text-lg mt-1.5 sm:mt-2 leading-snug break-words">
                         개봉까지 {remainingHours}시간 {remainingMinutes}분 남음 / 開封まで {remainingHours}時間 {remainingMinutes}分
                       </p>
                     ) : (
-                      <p className="text-[#a39891] text-lg mt-2 font-medium">새로운 편지가 도착했습니다. / 新しい手紙が届きました ✉</p>
+                      <p className="text-[#a39891] text-sm sm:text-lg mt-1.5 sm:mt-2 font-medium leading-snug break-words">
+                        새로운 편지가 도착했습니다. / 新しい手紙が届きました ✉
+                      </p>
                     )}
                   </div>
                 </div>
