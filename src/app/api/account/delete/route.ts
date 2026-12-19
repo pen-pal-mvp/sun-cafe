@@ -22,17 +22,43 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: '유저를 확인할 수 없습니다. / ユーザーを確認できません。' }, { status: 401 });
     }
 
+    // 現在のプロフィールから stripe_customer_id を取得
+    const { data: profile } = await supabaseAdmin
+      .from('profiles')
+      .select('stripe_customer_id')
+      .eq('id', user.id)
+      .single();
+
     // 1. Stripe 구독 즉시 해지 / Stripeサブスク即時解約
-    if (process.env.STRIPE_SECRET_KEY && user.email) {
+    if (process.env.STRIPE_SECRET_KEY) {
       const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, { apiVersion: '2023-10-16' as any });
-      const customers = await stripe.customers.list({ email: user.email, limit: 1 });
-      
-      if (customers.data.length > 0) {
-        const customerId = customers.data[0].id;
-        const subscriptions = await stripe.subscriptions.list({ customer: customerId, status: 'active' });
-        
+      const customerIds = new Set<string>();
+
+      // profiles に紐づく顧客IDを最優先で対象に追加
+      if (profile?.stripe_customer_id) {
+        customerIds.add(profile.stripe_customer_id);
+      }
+
+      // 同一メールの顧客が複数ある場合も取りこぼさないよう全件確認
+      if (user.email) {
+        const customers = await stripe.customers.list({ email: user.email, limit: 100 });
+        for (const c of customers.data) {
+          customerIds.add(c.id);
+        }
+      }
+
+      const cancelableStatuses = new Set(['active', 'trialing', 'past_due', 'unpaid', 'paused']);
+
+      for (const customerId of customerIds) {
+        const subscriptions = await stripe.subscriptions.list({
+          customer: customerId,
+          status: 'all',
+        });
+
         for (const sub of subscriptions.data) {
-          await stripe.subscriptions.cancel(sub.id);
+          if (cancelableStatuses.has(sub.status)) {
+            await stripe.subscriptions.cancel(sub.id);
+          }
         }
       }
     }

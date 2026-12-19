@@ -61,6 +61,27 @@ export async function POST(req: Request) {
         })
         .eq('email', email);
     }
+  } else if (event.type === 'customer.subscription.deleted') {
+    const subscription = event.data.object as Stripe.Subscription;
+    const customerId =
+      typeof subscription.customer === 'string'
+        ? subscription.customer
+        : subscription.customer?.id;
+
+    if (customerId) {
+      const { error } = await supabaseAdmin
+        .from('profiles')
+        .update({
+          is_paid: false,
+        })
+        .eq('stripe_customer_id', customerId);
+
+      if (error) {
+        console.error('Failed to update is_paid on subscription deletion:', error);
+        return NextResponse.json({ error: 'Database update failed' }, { status: 500 });
+      }
+    }
   }
+
   return NextResponse.json({ received: true });
 }
