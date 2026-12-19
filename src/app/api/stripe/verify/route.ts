@@ -25,7 +25,11 @@ export async function POST(request: Request) {
     const nativeLanguage = checkoutSession.metadata?.native_language || 'ko';
     const learningLanguage = checkoutSession.metadata?.learning_language || 'ja';
 
-    if (checkoutSession.payment_status === 'paid') {
+    if (
+      checkoutSession.status === 'complete' &&
+      (checkoutSession.payment_status === 'paid' ||
+        checkoutSession.payment_status === 'no_payment_required')
+    ) {
       
       const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
       const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
